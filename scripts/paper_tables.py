@@ -962,7 +962,9 @@ def claude_block(bench, judg):
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
     # GPT through Codex and Gemini run by hand, on the same requests (results/chat/codex/, results/chat/gemini/):
     # their rows below the Claude models, one group per developer.
-    others, perfect, developers, left_out = [], [], [], []
+    # Models that answer every pair correctly in both orders: the Claude models first, as in the table.
+    perfect = [name for alias, name, _ in CLAUDE if all(wrong[(alias, A)] == 0 for _, A in FC_ALPHABETS)]
+    others, developers, left_out = [], [], []
     for developer, group, models in (("GPT", codex_runs(bench), CODEX), ("Gemini", gemini_runs(bench), GEMINI)):
         done = [(alias, name) for alias, name in models if all((alias, A) in group for _, A in FC_ALPHABETS)]
         if done:
@@ -1029,7 +1031,7 @@ def claude_block(bench, judg):
         route += "."
     if left_out:
         route += (" Left out as answers to another question file: " + and_list(left_out) +
-                  r" (Appendix~\ref{app:claude}).")
+                  r", whose Acc. and Cons. count only the judgments and pairs kept (Appendix~\ref{app:claude}).")
     gpt_note = (r" $^\ddagger$: from the ninth of its 96 question files, Codex judged a view of each pair shortened by a "
                 r"helper it wrote to the differing words and a few words of context (Appendix~\ref{app:claude})."
                 if "GPT 6.2 Sol" in others else "")
