@@ -790,19 +790,48 @@ FC_ALPHABETS = [("latn", "Latin"), ("cyrl", "Cyrillic"), ("latn_reformed", "Refo
 
 
 CODEX = [("astra", "GPT 6.2 Astra"), ("gpt", "GPT 6.2 Sol")]  # results/chat/codex/, scripts/codex_fc.py
+# Gemini run by hand (results/chat/gemini/, scripts/gemini_fc.py): Neon in the Gemini app, Flash in Antigravity
+GEMINI = [("neon", "Gemini 4 Neon"), ("flash", "Gemini 3.8 Flash")]
+NEON_AG = "neon-antigravity"  # a second Antigravity run, labelled Gemini 4 Neon (model unconfirmed): in the text only
 
 
-def codex_runs(bench):
-    """{(alias, alphabet): per-pair DataFrame} of the forced-choice runs through Codex, complete runs only."""
+def chat_runs(bench, folder, models):
+    """{(alias, alphabet): per-pair DataFrame} of the forced-choice runs in results/chat/<folder>/ on every pair in
+    both orders. A judgment left out (an answer copied from another question file, scripts/gemini_fc.py) is empty."""
     runs = {}
-    for alias, _ in CODEX:
+    for alias, _ in models:
         for a, A in FC_ALPHABETS:
-            f = ROOT / "results" / "chat" / "codex" / f"{alias}_{a}.csv"
+            f = ROOT / "results" / "chat" / folder / f"{alias}_{a}.csv"
             if f.exists():
                 df = pd.read_csv(f).set_index("id")
                 assert len(df) == len(bench) and set(df.index) == set(bench.index), f"{f.name}: not every pair"
+                assert df.file_gb.notna().all() and df.file_bg.notna().all(), f"{f.name}: an order was not asked"
                 runs[(alias, A)] = df
     return runs
+
+
+def codex_runs(bench):
+    return chat_runs(bench, "codex", CODEX)
+
+
+def gemini_runs(bench):
+    return chat_runs(bench, "gemini", GEMINI)
+
+
+def neon_ag_numbers(bench):
+    """Numbers of the text on the second Antigravity run, which is not scored in the paper: how many of its answer
+    files hold stretches of another question file's answers (left out by scripts/gemini_fc.py), and in how many of
+    them such a stretch is longer than 100 answers."""
+    d = ROOT / "results" / "chat" / "gemini"
+    out = Counter()
+    for a, _ in FC_ALPHABETS:
+        df = pd.read_csv(d / f"{NEON_AG}_{a}.csv").set_index("id")
+        assert len(df) == len(bench)
+        for o in ("gb", "bg"):
+            out.update(df[f"file_{o}"][df[f"correct_{o}"].isna()])
+    assert len(list((d / f"{NEON_AG}_answers").glob("batch_*.txt"))) == 96
+    num("fc@neonag@copied", len(out), 0)
+    num("fc@neonag@long", sum(n > 100 for n in out.values()), 0)
 
 
 def claude_block(bench, judg):
@@ -921,7 +950,7 @@ def claude_block(bench, judg):
     def cell(v):
         return f"{v:.1f}"
 
-    lines = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{@{}lrrrrrr@{}}",
+    lines = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{2.5pt}", r"\begin{tabular}{@{}lrrrrrr@{}}",
              r"\toprule",
              r" & \multicolumn{2}{c}{Latin} & \multicolumn{2}{c}{Cyrillic} & \multicolumn{2}{c}{Reformed} \\",
              r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}",
@@ -931,50 +960,86 @@ def claude_block(bench, judg):
         for _, A in FC_ALPHABETS:
             cells += [cell(pct(runs[(alias, A)].accuracy)), cell(pct(cons[(alias, A)]))]
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    # GPT through Codex, on the same requests (results/chat/codex/): their rows, below the Claude models.
-    cx = codex_runs(bench)
-    cx_names_alias = [alias for alias, name in CODEX if all((alias, A) in cx for _, A in FC_ALPHABETS)]
-    cx_names = [name for alias, name in CODEX if all((alias, A) in cx for _, A in FC_ALPHABETS)]
-    for alias, name in CODEX:
-        if not all((alias, A) in cx for _, A in FC_ALPHABETS):
-            continue
-        wrong_all = 0
-        for _, A in FC_ALPHABETS:
-            df = cx[(alias, A)]
-            w = int((~df.correct_gb.astype(str).eq("True")).sum() + (~df.correct_bg.astype(str).eq("True")).sum())
-            wrong_all += w
-            num(f"fc@{alias}@{A}@acc", pct(df.accuracy))
-            num(f"fc@{alias}@{A}@cons", pct(df.consistent.astype(str).eq("True")))
-            num(f"fc@{alias}@{A}@wrong", w, 0)
-            num(f"fc@{alias}@{A}@gb", pct(df.correct_gb.astype(str).eq("True")))
-            num(f"fc@{alias}@{A}@bg", pct(df.correct_bg.astype(str).eq("True")))
-        n_all = 2 * len(bench) * len(FC_ALPHABETS)
-        num(f"fc@{alias}@all@right", n_all - wrong_all, 0)
-        num(f"fc@{alias}@all@n", n_all, 0)
-        num(f"fc@{alias}@all@acc", 100 * (n_all - wrong_all) / n_all + 1e-9)
-        cells = []
-        for _, A in FC_ALPHABETS:
-            cells += [cell(pct(cx[(alias, A)].accuracy)), cell(pct(cx[(alias, A)].consistent.astype(str).eq("True")))]
-        if alias == cx_names_alias[0]:
+    # GPT through Codex and Gemini run by hand, on the same requests (results/chat/codex/, results/chat/gemini/):
+    # their rows below the Claude models, one group per developer.
+    others, perfect, developers, left_out = [], [], [], []
+    for developer, group, models in (("GPT", codex_runs(bench), CODEX), ("Gemini", gemini_runs(bench), GEMINI)):
+        done = [(alias, name) for alias, name in models if all((alias, A) in group for _, A in FC_ALPHABETS)]
+        if done:
             lines.append(r"\midrule")
-        mark = r"$^\ddagger$" if alias == "gpt" else ""
-        lines.append(f"{name}{mark} & " + " & ".join(cells) + r" \\")
-    if not cx_names:
-        cx_and = ""
-    elif len(cx_names) == 1:
-        cx_and = " and " + cx_names[0]
-    else:
-        cx_and = ", " + ", ".join(cx_names[:-1]) + " and " + cx_names[-1]
-    gpt_note = (r" $^\ddagger$: through Codex, which from the ninth of its 96 question files judged a view of each pair "
-                r"shortened by a helper it wrote to the differing words and a few words of context (Appendix~\ref{app:claude})."
-                if "GPT 6.2 Sol" in cx_names else "")
-    astra_note = (r" GPT did not, and GPT 6.2 Astra answers every pair correctly in both orders."
-                  if "GPT 6.2 Astra" in cx_names else "")
+            developers.append(developer)
+        for alias, name in done:
+            # Over the judgments made: a judgment left out (empty) counts neither way, and a pair is consistent when
+            # both of its orders are answered and right (for a complete run, the same as accuracy over both orders
+            # and the share of consistent pairs).
+            wrong_all, judged_all, cells = 0, 0, []
+            for _, A in FC_ALPHABETS:
+                df = group[(alias, A)]
+                g, b = df.correct_gb.astype(str), df.correct_bg.astype(str)
+                judged = int(df.correct_gb.notna().sum() + df.correct_bg.notna().sum())
+                w = int(g.eq("False").sum() + b.eq("False").sum())
+                both = df.correct_gb.notna() & df.correct_bg.notna()
+                acc, cons = 100 * (judged - w) / judged + 1e-9, pct((g.eq("True") & b.eq("True"))[both])
+                wrong_all += w
+                judged_all += judged
+                num(f"fc@{alias}@{A}@acc", acc)
+                num(f"fc@{alias}@{A}@cons", cons)
+                num(f"fc@{alias}@{A}@wrong", w, 0)
+                num(f"fc@{alias}@{A}@gb", pct(g[df.correct_gb.notna()].eq("True")))
+                num(f"fc@{alias}@{A}@bg", pct(b[df.correct_bg.notna()].eq("True")))
+                cells += [cell(acc), cell(cons)]
+            n_all = 2 * len(bench) * len(FC_ALPHABETS)
+            num(f"fc@{alias}@all@right", judged_all - wrong_all, 0)
+            num(f"fc@{alias}@all@n", judged_all, 0)
+            num(f"fc@{alias}@all@out", n_all - judged_all, 0)
+            num(f"fc@{alias}@all@acc", 100 * (judged_all - wrong_all) / judged_all + 1e-9)
+            if judged_all < n_all:
+                left_out.append(f"{n_all - judged_all} judgments of {name}")
+            mark = r"$^\ddagger$" if alias == "gpt" else ""
+            lines.append(f"{name}{mark} & " + " & ".join(cells) + r" \\")
+            others.append(name)
+            if wrong_all == 0:
+                perfect.append(name)
+            if alias == "flash":
+                # Appendix I: most of Flash's errors in Cyrillic fall in three of its question files.
+                df = group[(alias, "Cyrillic")]
+                errs = Counter(list(df.file_gb[df.correct_gb.astype(str).eq("False")]) +
+                               list(df.file_bg[df.correct_bg.astype(str).eq("False")]))
+                top = sum(n for _, n in errs.most_common(3))
+                assert top > sum(errs.values()) / 2, "revise the text on Flash's errors in Cyrillic"
+                num("fc@flash@Cyrillic@top3", top, 0)
+                num("fc@flash@Cyrillic@files", len(set(df.file_gb) | set(df.file_bg)), 0)
+    if any(name == "Gemini 4 Neon" for name in others):
+        neon_ag_numbers(bench)
+
+    def and_list(xs):
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+    # Whether GPT and Gemini took part in building the benchmark is not recorded (an unnamed AI assistant served as a
+    # consistency check), so the caption does not call their scores independent.
+    independent = ""
+    if perfect:
+        independent = " " + and_list(perfect) + (" answers" if len(perfect) == 1 else " answer") + \
+                      " every pair correctly in both orders."
+    route = ""
+    if "GPT" in developers:
+        route = " GPT ran in OpenAI Codex"
+        if {"Gemini 4 Neon", "Gemini 3.8 Flash"} <= set(others):
+            route += ", Gemini 4 Neon in the Gemini app and Gemini 3.8 Flash in Google Antigravity"
+        route += "."
+    if left_out:
+        route += (" Left out as answers to another question file: " + and_list(left_out) +
+                  r" (Appendix~\ref{app:claude}).")
+    gpt_note = (r" $^\ddagger$: from the ninth of its 96 question files, Codex judged a view of each pair shortened by a "
+                r"helper it wrote to the differing words and a few words of context (Appendix~\ref{app:claude})."
+                if "GPT 6.2 Sol" in others else "")
     lines += [r"\bottomrule", r"\end{tabular}",
-              rf"\caption{{Forced choice with four Claude models{cx_and} on all " + f"{len(bench):,}".replace(",", "{,}") + r" pairs" +
+              r"\caption{Forced choice with " + and_list(["four Claude models"] + others) + " on all " +
+              f"{len(bench):,}".replace(",", "{,}") + r" pairs" +
               r" in current Latin, Cyrillic and reformed Latin, each pair shown in both orders (Appendix~\ref{app:claude}). \emph{Acc.}: accuracy (\%) over both orders; "
               r"\emph{Cons.}: pairs answered correctly in both orders (\%). Claude models helped build and audit the "
-              r"benchmark, so their scores are not independent of it." + astra_note + gpt_note + "}", r"\label{tab:claude}", r"\end{table}"]
+              r"benchmark, so their scores are not independent of it." + independent + route + gpt_note + "}",
+              r"\label{tab:claude}", r"\end{table}"]
     claude = "\n".join(lines)
 
     phen = sorted(bench.phenomenon.unique(), key=lambda ph: [p[0] for p in PHENOMENA].index(ph))
@@ -1040,10 +1105,12 @@ def api_block(bench):
             full.append(100 * df.correct.astype(str).eq("True").mean())
     num("api@full@min", min(full) + 1e-9)
     num("api@full@max", max(full) + 1e-9)
-    # Section 6.6: the six chat models that answered every pair (four Claude models, Kimi and GLM)
-    # and the GPT models through Codex (results/chat/codex/), which answered every pair in both orders.
-    cx = codex_runs(bench)
-    cx_acc = [100 * df.accuracy.mean() for df in cx.values()]
+    # Section 6.6: the six chat models that answered every pair (four Claude models, Kimi and GLM), the GPT models
+    # through Codex and the Gemini models run by hand (results/chat/codex/, results/chat/gemini/), which answered
+    # every pair in both orders.
+    cx = {**codex_runs(bench), **gemini_runs(bench)}
+    cx_acc = [100 * (1 - (df.correct_gb.astype(str).eq("False").sum() + df.correct_bg.astype(str).eq("False").sum()) /
+                     (df.correct_gb.notna().sum() + df.correct_bg.notna().sum())) for df in cx.values()]
     num("chat@min", min([min(full), float(NUM["fc@all@min"])] + cx_acc) + 1e-9)
     num("chat@max", max([max(full), float(NUM["fc@all@max"])] + cx_acc) + 1e-9)
     num("chat@n", 4 + len(full) // len(FC_ALPHABETS) + len(cx) // len(FC_ALPHABETS), 0)
