@@ -1,5 +1,8 @@
 # Gemini through the Gemini CLI
 
+This runner was not used for the results: the Gemini runs of the paper were made by hand in the Gemini app and in
+Google Antigravity ([`../gemini/`](../gemini/README.md)). It is kept for anyone who wants to run them through the CLI.
+
 `scripts/gemini_cli_fc.py` asks Gemini models the same 150-pair questions as the Claude, GPT and OpenRouter runs,
 through the official Gemini CLI signed in with your Google account. The requests count against the daily limit of
 your Google AI Pro subscription (up to 1,500 model requests a day for the CLI; the newest preview models may have a
