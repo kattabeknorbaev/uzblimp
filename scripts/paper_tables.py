@@ -792,7 +792,7 @@ FC_ALPHABETS = [("latn", "Latin"), ("cyrl", "Cyrillic"), ("latn_reformed", "Refo
 CODEX = [("astra", "GPT 6.2 Astra"), ("gpt", "GPT 6.2 Sol")]  # results/chat/codex/, scripts/codex_fc.py
 # Gemini run by hand (results/chat/gemini/, scripts/gemini_fc.py): Neon in the Gemini app, Flash in Antigravity
 GEMINI = [("neon", "Gemini 4 Neon"), ("flash", "Gemini 3.8 Flash")]
-NEON_AG = "neon-antigravity"  # a second Antigravity run, labelled Gemini 4 Neon (model unconfirmed): in the text only
+HYDROGEN = "hydrogen"  # Gemini 4 Hydrogen in Antigravity: many answers to other question files, so in the text only
 
 
 def chat_runs(bench, folder, models):
@@ -818,20 +818,20 @@ def gemini_runs(bench):
     return chat_runs(bench, "gemini", GEMINI)
 
 
-def neon_ag_numbers(bench):
-    """Numbers of the text on the second Antigravity run, which is not scored in the paper: how many of its answer
-    files hold stretches of another question file's answers (left out by scripts/gemini_fc.py), and in how many of
-    them such a stretch is longer than 100 answers."""
+def hydrogen_numbers(bench):
+    """Numbers of the text on the Gemini 4 Hydrogen run, which is not scored in the paper: how many of its answer files
+    hold stretches of another question file's answers (left out by scripts/gemini_fc.py), and in how many of them
+    such a stretch is longer than 100 answers."""
     d = ROOT / "results" / "chat" / "gemini"
     out = Counter()
     for a, _ in FC_ALPHABETS:
-        df = pd.read_csv(d / f"{NEON_AG}_{a}.csv").set_index("id")
+        df = pd.read_csv(d / f"{HYDROGEN}_{a}.csv").set_index("id")
         assert len(df) == len(bench)
         for o in ("gb", "bg"):
             out.update(df[f"file_{o}"][df[f"correct_{o}"].isna()])
-    assert len(list((d / f"{NEON_AG}_answers").glob("batch_*.txt"))) == 96
-    num("fc@neonag@copied", len(out), 0)
-    num("fc@neonag@long", sum(n > 100 for n in out.values()), 0)
+    assert len(list((d / f"{HYDROGEN}_answers").glob("batch_*.txt"))) == 96
+    num("fc@hydrogen@copied", len(out), 0)
+    num("fc@hydrogen@long", sum(n > 100 for n in out.values()), 0)
 
 
 def claude_block(bench, judg):
@@ -1011,18 +1011,18 @@ def claude_block(bench, judg):
                 assert top > sum(errs.values()) / 2, "revise the text on Flash's errors in Cyrillic"
                 num("fc@flash@Cyrillic@top3", top, 0)
                 num("fc@flash@Cyrillic@files", len(set(df.file_gb) | set(df.file_bg)), 0)
-    if any(name == "Gemini 4 Neon" for name in others):
-        neon_ag_numbers(bench)
+    if (ROOT / "results" / "chat" / "gemini" / f"{HYDROGEN}_latn.csv").exists():
+        hydrogen_numbers(bench)
 
     def and_list(xs):
         return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
-    # Whether GPT and Gemini took part in building the benchmark is not recorded (an unnamed AI assistant served as a
-    # consistency check), so the caption does not call their scores independent.
-    independent = ""
+    # GPT and Gemini took no part in building the benchmark: the first author confirmed that the AI assistant used as a
+    # consistency check on the native-speaker judgments was neither (archive/log.md, 2026-11-29).
+    independent = (" " + " and ".join(developers) + " did not.") if developers else ""
     if perfect:
-        independent = " " + and_list(perfect) + (" answers" if len(perfect) == 1 else " answer") + \
-                      " every pair correctly in both orders."
+        independent += " " + and_list(perfect) + (" answers" if len(perfect) == 1 else " answer") + \
+                       " every pair correctly in both orders."
     route = ""
     if "GPT" in developers:
         route = " GPT ran in OpenAI Codex"
