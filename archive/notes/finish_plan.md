@@ -18,7 +18,7 @@ Goal: **arXiv preprint ~15 December 2026**, then the **January 2027 ACL Rolling 
 | 4–6 Nov | Rescore the 4 current models on v1.0 in 3 alphabets (CPU, ~5 h, plugged in) | C | |
 | 6–13 Nov | Mid-size instruction-tuned models (Llama-3.1-8B-Instruct + Uzbek-tuned versions, Qwen2.5-7B-Instruct) on Kaggle; frontier model via API; 3 alphabets | C (+KN runs notebook) | yes |
 | 13–20 Nov | Grammar prompting: baseline / explanation / control on the models that pass the baseline check; explanations for the 8 new phenomena (C drafts, KN checks) | C, KN | |
-| 13–20 Nov | Contamination: seen/unseen split by source (our corpus vs uz-books) and Tomaris overlap | C | |
+| 13–20 Nov | Contamination: seen/unseen split by source (our corpus vs uz-books) and QwenUz overlap | C | |
 | 15 Nov – 10 Dec | Human baseline (~30 native speakers): build the survey, recruit, collect | KN, RS | risky; if late, report as in progress in the preprint and complete for ARR |
 | 5 Nov – 1 Dec | Paper draft (ACL template, Overleaf): data/method sections while models run, results from 20 Nov | C drafts, KN owns | yes |
 | 1–8 Dec | Feedback round (RS; others who offered) | KN | |

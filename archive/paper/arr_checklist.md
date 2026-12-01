@@ -17,7 +17,7 @@ in the form of the current cycle: it changes from time to time.
 - **B1 Citing the creators of artifacts used.** Yes: Sections 2 and 5, Table 8 (models with Hugging Face
   identifiers), Appendix J (software and versions; the GPU runs in Appendix H, the Claude runs in Appendix I).
 - **B2 Licences.** Yes: *Ethics Statement* (data CC BY-SA 4.0, code MIT; the open models scored by likelihood
-  Apache 2.0, MIT, Llama 3.1 or 3.2 Community, CC BY-NC 4.0 or Gemma Terms of Use, Tomaris.ai none, Table 8; the
+  Apache 2.0, MIT, Llama 3.1 or 3.2 Community, CC BY-NC 4.0 or Gemma Terms of Use, the Uzbek-adapted Qwen3.5-27B not publicly released, Table 8; the
   pilot's chat models and the chat models of Appendix I are proprietary and were used through the OpenRouter API,
   Claude Code and OpenAI Codex under their providers' terms; UzBooks labelled MIT on its Hugging Face page; Wikipedia CC BY-SA). The books of our own corpus are copies publicly available on the
   internet whose licence terms are not documented; the paper says so and offers removal on request.
