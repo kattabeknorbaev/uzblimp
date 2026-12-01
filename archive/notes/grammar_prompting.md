@@ -73,7 +73,7 @@ scripts compares a strong and a weak learned pattern inside one model.
 
 ## Compute
 7–9B models need a GPU with ~16–24 GB (the laptop's RTX 3050 has 4 GB and the installed PyTorch
-is CPU-only). Options: Tomaris GPUs (Javokhir, decision 13) or a cloud GPU. The frontier model
+is CPU-only). Options: the authors' GPUs (Javokhir, decision 13) or a cloud GPU. The frontier model
 needs an API key and a small budget. Scoring is cheap: 1,200 pairs × 2 sentences × 3 conditions.
 
 ## Open questions

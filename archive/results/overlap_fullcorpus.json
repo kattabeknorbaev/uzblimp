@@ -1,7 +1,7 @@
 {
   "sentences": 3202,
   "repos": {
-    "tomaris/fullcorpus": {
+    "authors/fullcorpus": {
       "chars_searched": 1948496902,
       "sentences_found": 1532,
       "pair_ids_found": [

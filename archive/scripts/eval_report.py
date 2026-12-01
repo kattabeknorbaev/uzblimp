@@ -27,7 +27,7 @@ def ok(df):
 
 
 def name(m):
-    """Model name in the report; Tomaris.ai is marked as not held out (scripts/models.py)."""
+    """Model name in the report; QwenUz is marked as not held out (scripts/models.py)."""
     return m["key"] + ("" if m.get("held_out", True) else " (not held out)")
 
 

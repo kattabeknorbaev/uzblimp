@@ -22,6 +22,6 @@
 2026-11-24T00:28:00Z END google/gemma-4-E4B float32 rc=0 secs=272
 2026-11-24T00:28:00Z START Qwen/Qwen3.5-27B bfloat16
 2026-11-24T00:32:37Z END Qwen/Qwen3.5-27B bfloat16 rc=0 secs=277
-2026-11-24T00:32:37Z START tomaris/Tomaris.ai bfloat16
-2026-11-24T00:37:11Z END tomaris/Tomaris.ai bfloat16 rc=0 secs=274
+2026-11-24T00:32:37Z START authors/QwenUz bfloat16
+2026-11-24T00:37:11Z END authors/QwenUz bfloat16 rc=0 secs=274
 2026-11-24T00:37:11Z ALLDONE

@@ -11,8 +11,8 @@ Sources are Hugging Face dataset repos:
 Writes results/overlap_<name>.json (counts and pair ids only, no corpus text).
 
     set HF_TOKEN=...   (read token; needed for private repos)
-    python scripts/check_overlap.py --repo tomaris/tomaris-sft --repo tomaris/phase-d
-    python scripts/check_overlap.py --repo tomaris/fullcorpus --tokenizer javohirmat/qwen3.6-uz-expanded
+    python scripts/check_overlap.py --repo authors/qwenuz-sft --repo authors/phase-d
+    python scripts/check_overlap.py --repo authors/fullcorpus --tokenizer javohirmat/qwen3.6-uz-expanded
 """
 import argparse
 import csv

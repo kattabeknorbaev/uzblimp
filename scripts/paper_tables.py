@@ -289,7 +289,7 @@ def gpu_length_profile(df):
 
 
 def gpu_block(gruns, cruns, bench):
-    """Numbers and the appendix table for the larger models scored on GPUs (results/lm/gpu_runs/README.txt). Tomaris.ai,
+    """Numbers and the appendix table for the larger models scored on GPUs (results/lm/gpu_runs/README.txt). QwenUz,
     which is not held out, is reported in its own row and kept out of every range and count. A run declared invalid
     in the registry (key "invalid") is shown as n/a and left out of the ranges that involve its alphabet."""
     def valid(m, a):
@@ -401,8 +401,8 @@ def gpu_block(gruns, cruns, bench):
             f = ROOT / "results" / "lm" / "gpu_runs" / "invalid" / f"{m['hf'].replace('/', '__')}__{stem[a]}__logprob.csv"
             d = pd.read_csv(f)
             num(f"gpu@invalid@{m['key']}@{a}@ties", int((d.good_logprob == d.bad_logprob).sum()), 0)
-    # Tomaris.ai: overlap of its pretraining corpus with the benchmark, and its accuracy by source.
-    ov = ROOT / "results" / "lm" / "gpu_runs" / "tomaris_overlap_v1.2.json"
+    # QwenUz (Qwen3.5-27B adapted to Uzbek by the authors): overlap of its pretraining corpus with the benchmark, and its accuracy by source.
+    ov = ROOT / "results" / "lm" / "gpu_runs" / "qwenuz_overlap_v1.2.json"
     if ov.exists() and rest:
         seen = set(json.loads(ov.read_text(encoding="utf-8"))["loose_ids"])
         for src, name in (("corpus", "own"), ("books", "books")):
@@ -428,13 +428,13 @@ def gpu_block(gruns, cruns, bench):
                 f"{sg(-v['both'])} & {sg(-v['gr'])} \\\\")
     lines += [row(m) for m in sorted(held, key=lambda m: -vals[m["key"]]["L"])]
     if rest:
-        lines += [r"\midrule", r"\multicolumn{8}{@{}l}{\textit{Not held out: the authors' company's model}} \\"] + [row(m) for m in rest]
+        lines += [r"\midrule", r"\multicolumn{8}{@{}l}{\textit{Not held out: adapted to Uzbek by the authors}} \\"] + [row(m) for m in rest]
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\caption{Larger models, scored on GPUs: accuracy (\%) on all 2,400 pairs in current Latin, Cyrillic and reformed "
               r"Latin, and the change in points from current to reformed Latin for pairs whose new letters fall in the edited word "
               r"of \emph{both} members or of the \emph{gr}ammatical member only (as in Table~\ref{tab:reform}). fp32, bf16: 32-bit "
               r"and bfloat16 precision. $^\dagger$: post-trained checkpoint, scored like the others. n/a: not reported, as the tokenizer "
-              r"deletes Cyrillic letters (Appendix~\ref{app:large}). Tomaris.ai is not comparable "
+              r"deletes Cyrillic letters (Appendix~\ref{app:large}). The Uzbek-adapted Qwen3.5-27B is not comparable "
               r"with the other models (Appendix~\ref{app:large}).}", r"\label{tab:large}", r"\end{table*}"]
     return "\n".join(lines)
 
@@ -650,7 +650,7 @@ def models_table(runs):
         lines += [r"\midrule", rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{group}}}}} \\"]
         for m in models:
             name = label(m) + (r"$^\dagger$" if m.get("post") else "")
-            lines.append(f"{name} & \\texttt{{{tex(m['hf'])}}} & {kind[m['method']]} & {m['params']} & {TRAINED[m['trained']]} \\\\")
+            lines.append(f"{name} & {tex(m['hf_shown']) if m.get('hf_shown') else chr(92)+'texttt{'+tex(m['hf'])+'}'} & {kind[m['method']]} & {m['params']} & {TRAINED[m['trained']]} \\\\")
     # Licences, as stated on the models' Hugging Face pages: the most common one, and the exceptions by name.
     lic = Counter(m["license"] for m in MODELS if m["key"] in scored)
     main_lic = lic.most_common(1)[0][0]

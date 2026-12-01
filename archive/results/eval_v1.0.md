@@ -121,6 +121,6 @@ Critical word changed, split by which member has the new letter:
 
 ## Caveats
 - **Review procedure:** KN's first pass, then a check with his co-founder (a second native speaker) and an AI assistant (decision 20). Inter-annotator agreement with Javokhir (86.4% on 419 pairs, κ 0.40) is only reportable if that co-founder is not Javokhir.
-- **Contamination:** 959 pairs come from uz-books, which tahrirchi-bert was probably trained on; the Tomaris pretraining corpus contains most v0.1 sentences. Seen/unseen analysis pending.
+- **Contamination:** 959 pairs come from uz-books, which tahrirchi-bert was probably trained on; the QwenUz pretraining corpus contains most v0.1 sentences. Seen/unseen analysis pending.
 - **The Goldfish models aren't content-matched** across scripts. Cyrillic is converted, not native; reformed Latin follows only the 4 rules in the brief.
 - **No instruction-tuned, mid-size or frontier model yet** (needed for decision 19, grammar prompting).
