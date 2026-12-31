@@ -12,8 +12,8 @@ changed.
 - The generator folder of the second author is called `uzbooks_generator` (Appendix B).
 
 **Text**
-- The authors rewrote the Introduction and revised the Discussion and the Conclusion, with AI help for correcting the
-  English and checking the statements against the results. The paragraph on AI use says so.
+- The authors rewrote the Introduction, the Discussion and the Conclusion, with AI help for correcting the English,
+  shortening the last two and checking the statements against the results. The paragraph on AI use says so.
 
 **Corrections**
 - Table 8 fits the page (its last row was about 1 cm too wide).
@@ -40,7 +40,7 @@ changed.
   they need changes of word order or of more than one word.
 - Section 4.2: "the other accepted pairs" is "the others", "in the same way" is "the same way", "reserve pairs that
   failed the same checks" is "from the reserve", and what the reserve is for is no longer spelled out.
-- Section 5: shorter wording in three sentences on the Goldfish models and the larger models.
+- Section 5: shorter wording in three sentences on the Goldfish models and the larger models, and in one on statistics.
 - Section 6.1: "§6.3 returns to it" is only the reference. The captions of Figures 1 and 2 are shorter.
 - Section 6.3: "grammatical contrast" is "contrast", and "are therefore not independent" is "are not independent".
 

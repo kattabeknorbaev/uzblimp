@@ -54,5 +54,5 @@ It appears in the author console after the paper is submitted ("complete checkli
 | D5 | Characteristics of the annotators | Yes | Appendix E: native speakers of Uzbek, one of them a linguist. The study asked for no personal data, so age, gender and region are not reported. |
 | E1 | Use of AI assistants | Yes | "Acknowledgments", paragraph "Use of generative AI". |
 
-The AI paragraph in `main.tex` says that the authors rewrote the introduction and revised the discussion and the
-conclusion. If you rewrite more sections in your own words, add them there. It has to match what really happened.
+The AI paragraph in `main.tex` says that the authors rewrote the introduction, the discussion and the conclusion. If you
+rewrite more sections in your own words, add them there. It has to match what really happened.
