@@ -7,23 +7,35 @@ Read them before you paste them: you sign for them. Section numbers are those of
 | Field | Enter |
 |---|---|
 | Title | UzBLiMP: A Benchmark of Linguistic Minimal Pairs for Uzbek in Three Alphabets |
-| Authors | Both authors, in the order of the arXiv paper, each through their OpenReview profile. The list is locked after January 4. |
+| Authors | Both authors, in the order of the arXiv paper: search each profile by name or email address. A profile that is still pending can be added; if the search does not find it, enter the name and the email address of that account. The list is locked after January 4. Every author needs an active, complete profile with an ORCID by January 11, or the paper is rejected without review. |
+| Service contributor | The OpenReview profile of the person who agreed to vouch for the paper. The upload opens a form in their contributor console, due January 6. |
+| TL;DR | 2,400 Uzbek minimal pairs in three alphabets show that what language models know about grammar is tied to the script they were trained on. |
+| Abstract | See below the table. |
+| PDF | `uzblimp-acl2027.pdf` (it can be replaced until the deadline) |
 | Paper type | Long |
-| PDF | `uzblimp-acl2027.pdf` |
+| Research area | Resources and Evaluation |
+| Research area keywords | benchmarking, evaluation methodologies, datasets for low resource languages, language resources, NLP datasets |
+| Contribution types | Data resources (the form takes only one) |
+| Languages studied | Uzbek |
+| Other languages, previous URL, explanation of revisions, author changes | Leave empty |
+| Different area chair? | This is not a resubmission |
+| Different reviewers? | This is not a resubmission |
+| Reason for a reassignment | Leave empty |
 | Software | `uzblimp-software.zip` |
 | Data | `uzblimp-data.zip` |
-| Research area | Resources and Evaluation |
-| Contribution types | Data resources; Model analysis & interpretability |
-| Languages | Uzbek (Northern Uzbek, `uzn`) |
-| Keywords | minimal pairs, linguistic evaluation, Uzbek, Turkic languages, writing systems, tokenization |
-| Short summary (TL;DR) | 2,400 Uzbek minimal pairs in three alphabets show that what language models know about grammar is tied to the script they were trained on. |
-| Preprint | Yes, there is a non-anonymous preprint: https://arxiv.org/abs/2612.01807 |
-| Anonymous preprint by ARR | No (the paper is already on arXiv) |
-| Service contributor | The person who agreed to vouch for the paper, through their OpenReview profile |
-| Earlier submission | None |
-| Venue | ACL 2027 |
+| Preprint (anonymous one, released by ARR) | no |
+| Preprint status | There is a non-anonymous preprint (URL specified in the next question). |
+| Existing preprints | https://arxiv.org/abs/2612.01807 |
+| Preferred venue | ACL |
+| Visa needs | yes, if the author who would present has an Uzbek passport (the conference is in Kyoto) |
+| Country of origin | UZ |
+| Consent to share data | Your choice, yes or no. It is about anonymous scores and has no effect on the reviews. |
+| Consent to share submission details | The only option: "On behalf of all authors, we agree ..." |
+| Author submission checklist | yes, after you have both gone through https://aclrollingreview.org/authorchecklist |
+| Blind submission licence | Your choice; it is voluntary. If you agree and the paper is accepted, ACL may publish the review version and its reviews for research, with your names. |
 
-Whether the anonymous review data may go into ACL's research dataset is your choice; it has no effect on the reviews.
+The keywords come from ACL's own list (https://aclrollingreview.org/areas), as the form asks. The fields follow the
+published code of the form. If the page asks for anything else, check before you answer.
 
 **Abstract** (198 words):
 
