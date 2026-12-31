@@ -11,6 +11,10 @@ changed.
   further material, it now points to the supplementary material.
 - The generator folder of the second author is called `uzbooks_generator` (Appendix B).
 
+**Text**
+- The authors rewrote the Introduction and revised the Discussion and the Conclusion, with AI help for correcting the
+  English and checking the statements against the results. The paragraph on AI use says so.
+
 **Corrections**
 - Table 8 fits the page (its last row was about 1 cm too wide).
 - Gemini: the paper says again that GPT and Gemini did not take part in building the benchmark (Section 6.6, Table 19).
@@ -32,10 +36,12 @@ changed.
 
 **Small cuts, to make room**
 - Abstract: "150 pairs each" is in brackets, "five others judged 320 sampled pairs", and "Cyrillic" without "script".
-- Section 1: "one controlled edit" is now "one edit", "four training-data sizes" is "four data sizes", "between the two
-  members of a pair" is "within a pair", and the sentence on what is released is shorter.
-- Section 4.2: "the other accepted pairs" is "the others", "in the same way" is "the same way", and "reserve pairs that
-  failed the same checks" is "from the reserve".
+- Section 4.1: of the phenomena left out, the text says only that a one-word edit cannot produce them, no longer that
+  they need changes of word order or of more than one word.
+- Section 4.2: "the other accepted pairs" is "the others", "in the same way" is "the same way", "reserve pairs that
+  failed the same checks" is "from the reserve", and what the reserve is for is no longer spelled out.
+- Section 5: shorter wording in three sentences on the Goldfish models and the larger models.
+- Section 6.1: "§6.3 returns to it" is only the reference. The captions of Figures 1 and 2 are shorter.
 - Section 6.3: "grammatical contrast" is "contrast", and "are therefore not independent" is "are not independent".
 
 ## Submission
