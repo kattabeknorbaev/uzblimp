@@ -7,35 +7,35 @@ Read them before you paste them: you sign for them. Section numbers are those of
 | Field | Enter |
 |---|---|
 | Title | UzBLiMP: A Benchmark of Linguistic Minimal Pairs for Uzbek in Three Alphabets |
-| Authors | Both authors, in the order of the arXiv paper: search each profile by name or email address. A profile that is still pending can be added; if the search does not find it, enter the name and the email address of that account. The list is locked after January 4. Every author needs an active, complete profile with an ORCID by January 11, or the paper is rejected without review. |
-| Service contributor | The OpenReview profile of the person who agreed to vouch for the paper. The upload opens a form in their contributor console, due January 6. |
-| TL;DR | 2,400 Uzbek minimal pairs in three alphabets show that what language models know about grammar is tied to the script they were trained on. |
+| Authors | The submitting author is filled in already. Add the second author: search by name or profile ID (the search takes no email addresses) and press "+". A red X means that the profile is still pending; it can be added. If nothing is found, press "Manually Enter Author Info" and enter the name and the email address of that account. The order is that of the arXiv paper, and the list is locked after January 4. Every author needs an active, complete profile with an ORCID by January 11, or the paper is rejected without review. |
+| Service Contributor | Search by name or profile ID and press "+": the person who agreed to vouch for the paper or, until someone has agreed, yourself. It can be changed until January 6. The person named has to fill in the form in their contributor console by then. |
+| TLDR | 2,400 Uzbek minimal pairs in three alphabets show that what language models know about grammar is tied to the script they were trained on. |
 | Abstract | See below the table. |
 | PDF | `uzblimp-acl2027.pdf` (it can be replaced until the deadline) |
-| Paper type | Long |
-| Research area | Resources and Evaluation |
-| Research area keywords | benchmarking, evaluation methodologies, datasets for low resource languages, language resources, NLP datasets |
-| Contribution types | Data resources (the form takes only one) |
-| Languages studied | Uzbek |
-| Other languages, previous URL, explanation of revisions, author changes | Leave empty |
-| Different area chair? | This is not a resubmission |
-| Different reviewers? | This is not a resubmission |
-| Reason for a reassignment | Leave empty |
+| Paper Type | Long |
+| Research Area | Resources and Evaluation |
+| Research Area Keywords | benchmarking, evaluation methodologies, datasets for low resource languages, language resources, NLP datasets |
+| Contribution Types | Data resources |
+| Languages Studied | Uzbek |
+| Other Languages, Previous URL, Explanation Of Revisions PDF, Justification For Author Changes | Leave empty |
+| Reassignment Request Area Chair | This is not a resubmission |
+| Reassignment Request Reviewers | This is not a resubmission |
+| Justification For Not Keeping Action Editor Or Reviewers | Leave empty |
 | Software | `uzblimp-software.zip` |
 | Data | `uzblimp-data.zip` |
-| Preprint (anonymous one, released by ARR) | no |
-| Preprint status | There is a non-anonymous preprint (URL specified in the next question). |
-| Existing preprints | https://arxiv.org/abs/2612.01807 |
-| Preferred venue | ACL |
-| Visa needs | yes, if the author who would present has an Uzbek passport (the conference is in Kyoto) |
-| Country of origin | UZ |
-| Consent to share data | Your choice, yes or no. It is about anonymous scores and has no effect on the reviews. |
-| Consent to share submission details | The only option: "On behalf of all authors, we agree ..." |
-| Author submission checklist | yes, after you have both gone through https://aclrollingreview.org/authorchecklist |
-| Blind submission licence | Your choice; it is voluntary. If you agree and the paper is accepted, ACL may publish the review version and its reviews for research, with your names. |
+| Preprint | no (this asks about an anonymous preprint released by ARR) |
+| Preprint Status | There is a non-anonymous preprint (URL specified in the next question). |
+| Existing Preprints | https://arxiv.org/abs/2612.01807 |
+| Preferred Venue | ACL |
+| Visa Needs | yes, if the author who would present has an Uzbek passport (the conference is in Kyoto) |
+| Country Of Origin | UZ |
+| Consent To Share Data | Your choice, yes or no. It is about anonymous scores and has no effect on the reviews. |
+| Consent To Share Submission Details | The only option: "On behalf of all authors, we agree ..." |
+| Author Submission Checklist | yes, after you have both gone through https://aclrollingreview.org/authorchecklist |
+| Blind Submission License Agreement | Your choice; it is voluntary. If you agree and the paper is accepted, ACL may publish the review version and its reviews for research, with your names. |
 
-The keywords come from ACL's own list (https://aclrollingreview.org/areas), as the form asks. The fields follow the
-published code of the form. If the page asks for anything else, check before you answer.
+The names and the order of the fields follow the published code of the form. The keywords come from ACL's own list
+(https://aclrollingreview.org/areas), as the form asks. If the page asks for anything else, check before you answer.
 
 **Abstract** (198 words):
 
